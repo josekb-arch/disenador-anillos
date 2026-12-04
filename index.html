@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diseña tu anillo · Littium Joyería (demo)</title>
+  <meta name="description" content="Diseñador 3D de anillos de compromiso de Littium Joyería. Elige metal, piedra, forma y montura, y cotiza tu diseño. Demo de prueba.">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="demo-note">Demo de prueba · fuera de Shopify · precios estimados</p>
+
+  <header class="nav">
+    <a class="brand" href="#inicio">Littium<small>Joyería</small></a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#disenador">Diseñador</a>
+      <a href="#disenos">Diseños</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-sm" href="#cotizar">Cotizar</a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <p class="eyebrow">Diseñador de anillos 3D</p>
+      <h1>Diseña el anillo de compromiso <em>de su historia</em></h1>
+      <p class="lead">Elige el metal, la piedra, la forma y la montura. Gíralo, acércate y, cuando te enamore, mándanos tu diseño para cotizarlo.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#disenador">Empezar a diseñar</a>
+        <a class="btn ghost" href="#disenos">Ver diseños</a>
+      </div>
+    </section>
+
+    <section id="disenador" class="designer" aria-label="Diseñador">
+      <div class="stage" id="stage">
+        <canvas id="ring-canvas" aria-label="Vista 3D del anillo"></canvas>
+        <p class="stage-hint">Arrastra para girar · pellizca o usa la rueda para acercar</p>
+        <p class="stage-badge"><span></span>Vista 3D en vivo</p>
+        <div class="webgl-fallback" hidden>
+          <p>Tu navegador no pudo mostrar la vista 3D, pero puedes elegir tu diseño y cotizarlo igual.</p>
+        </div>
+        <div class="stage-tools">
+          <button class="tool" id="rotateBtn" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>Girar
+          </button>
+          <button class="tool" id="resetBtn" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Centrar
+          </button>
+          <button class="tool" id="saveBtn" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Guardar imagen
+          </button>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <p class="eyebrow">Tu diseño</p>
+        <h2>Personaliza tu anillo</h2>
+        <form id="config" autocomplete="off">
+          <fieldset>
+            <legend>Metal <span class="val" data-val="metal"></span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="metal" value="yellow"><span class="box"><i class="sw" style="--a:#f3dc9c;--b:#d4a44a;--c:#9c7425"></i>Oro amarillo</span></label>
+              <label class="opt"><input type="radio" name="metal" value="white"><span class="box"><i class="sw" style="--a:#ffffff;--b:#dcd9d3;--c:#a7a39b"></i>Oro blanco</span></label>
+              <label class="opt"><input type="radio" name="metal" value="rose"><span class="box"><i class="sw" style="--a:#f4cdbf;--b:#c98b7c;--c:#94594b"></i>Oro rosa</span></label>
+              <label class="opt"><input type="radio" name="metal" value="platinum"><span class="box"><i class="sw" style="--a:#ffffff;--b:#e4e4e1;--c:#9ea0a2"></i>Platino</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Piedra central <span class="val" data-val="stone"></span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="stone" value="diamond"><span class="box"><i class="gem" style="--g:#eef3ff;--h:#b9c6dd"></i>Diamante</span></label>
+              <label class="opt"><input type="radio" name="stone" value="sapphire"><span class="box"><i class="gem" style="--g:#3f6fd1;--h:#132e72"></i>Zafiro</span></label>
+              <label class="opt"><input type="radio" name="stone" value="emerald"><span class="box"><i class="gem" style="--g:#2fb37a;--h:#0b5534"></i>Esmeralda</span></label>
+              <label class="opt"><input type="radio" name="stone" value="ruby"><span class="box"><i class="gem" style="--g:#e0335f;--h:#6e0a22"></i>Rubí</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Forma <span class="val" data-val="shape"></span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="shape" value="round"><span class="box"><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5l4 7-4 4-4-4zM5 16l7-4M27 16l-7-4M16 27l4-7-4-4-4 4z"/></svg>Redondo</span></label>
+              <label class="opt"><input type="radio" name="shape" value="oval"><span class="box"><svg class="ico" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="8.5" ry="12.5"/><path d="M16 3.5v25M7.5 16h17"/></svg>Oval</span></label>
+              <label class="opt"><input type="radio" name="shape" value="princess"><span class="box"><svg class="ico" viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20"/><path d="M6 6l20 20M26 6L6 26M11 11h10v10H11z"/></svg>Princesa</span></label>
+              <label class="opt"><input type="radio" name="shape" value="pear"><span class="box"><svg class="ico" viewBox="0 0 32 32"><path d="M16 3C12 10 7 14 7 20a9 9 0 0 0 18 0c0-6-5-10-9-17z"/><path d="M16 3v26M7.5 20h17"/></svg>Pera</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Montura <span class="val" data-val="setting"></span></legend>
+            <div class="opts three">
+              <label class="opt"><input type="radio" name="setting" value="solitaire"><span class="box"><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M5 22a11 6 0 0 0 22 0M11 14l-4 7M21 14l4 7"/></svg>Solitario</span></label>
+              <label class="opt"><input type="radio" name="setting" value="halo"><span class="box"><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="11" r="4.5"/><circle cx="16" cy="11" r="7.5" stroke-dasharray="1.6 1.6"/><path d="M5 22a11 6 0 0 0 22 0"/></svg>Halo</span></label>
+              <label class="opt"><input type="radio" name="setting" value="pave"><span class="box"><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M5 22a11 6 0 0 0 22 0" stroke-dasharray="1.6 1.6" stroke-width="2.4"/></svg>Banda pavé</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><label for="carat">Quilates (ct)</label> <output class="val" id="caratOut" for="carat"></output></legend>
+            <input type="range" id="carat" name="carat" min="0.5" max="3" step="0.1" value="1">
+            <div class="range-scale"><span>0.5 ct</span><span>1.5 ct</span><span>3 ct</span></div>
+          </fieldset>
+
+          <fieldset>
+            <legend><label for="size">Talla del anillo</label> <span class="val" data-val="size"></span></legend>
+            <select id="size" name="size"></select>
+            <p class="hint">¿No sabes su talla? No pasa nada: te ayudamos a medirla cuando cotices.</p>
+          </fieldset>
+        </form>
+
+        <div class="summary" id="cotizar">
+          <p class="eyebrow">Resumen</p>
+          <dl id="summary"></dl>
+          <div class="price">
+            <span>Precio estimado</span>
+            <strong id="price">$18,500 MXN</strong>
+          </div>
+          <p class="price-note">Es solo una estimación orientativa, no una cotización. Los precios empiezan en $18,500 MXN y el precio final lo confirma Littium según la calidad de la piedra, el certificado y el metal.</p>
+          <div class="actions">
+            <div class="quote">
+              <button class="btn gold" id="quoteBtn" type="button" aria-expanded="false" aria-controls="quoteMenu">Cotizar este diseño</button>
+              <div class="quote-menu" id="quoteMenu" hidden>
+                <a id="waLink" href="#" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+                  Por WhatsApp</a>
+                <a id="mailLink" href="#">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
+                  Por correo</a>
+              </div>
+            </div>
+            <button class="btn ghost" id="saveBtn2" type="button">Guardar imagen</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="disenos" class="presets">
+      <div class="section-head">
+        <p class="eyebrow">Para inspirarte</p>
+        <h2>Diseños para empezar</h2>
+        <p class="lead">Elige uno y cámbialo a tu gusto.</p>
+      </div>
+      <div class="preset-grid" id="presetGrid"></div>
+    </section>
+
+    <section id="como-funciona" class="steps">
+      <div class="section-head">
+        <p class="eyebrow">Así de fácil</p>
+        <h2>Cómo funciona</h2>
+      </div>
+      <ol class="step-list">
+        <li><span class="num">1</span><h3>Diseña</h3><p>Elige metal, piedra, forma, montura, quilates y talla. El anillo cambia al instante en 3D.</p></li>
+        <li><span class="num">2</span><h3>Revisa</h3><p>Gíralo, acércate y guarda una imagen para compartirla. Verás un precio estimado al momento.</p></li>
+        <li><span class="num">3</span><h3>Cotiza</h3><p>Mándanos tu diseño por WhatsApp o correo y te respondemos con el precio final y los tiempos.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer id="contacto" class="footer">
+    <div>
+      <p class="brand brand-foot">Littium<small>Joyería</small></p>
+      <p>Anillos de compromiso y argollas de matrimonio hechos en México.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <p><a href="mailto:Ventas@littium.com">Ventas@littium.com</a></p>
+      <p>WhatsApp: número por confirmar</p>
+      <p><a href="https://littium.com" target="_blank" rel="noopener">littium.com</a></p>
+    </div>
+    <p class="fine">Demo de prueba fuera de Shopify. Las imágenes son una representación 3D y los precios son estimados.</p>
+  </footer>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
